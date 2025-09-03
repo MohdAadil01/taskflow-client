@@ -20,3 +20,8 @@ export const loginUser = async (userData: {
   const response = await apiService.post(LOGIN_PATH, userData);
   return response.data;
 };
+
+export const getCurrentUser = async () => {
+  const response = await apiService.get("/users/me");
+  return response?.data;
+};
